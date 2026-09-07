@@ -58,7 +58,7 @@ export default function Projets({ graphisme, videos, prisesDeVue }: ProjetsProps
             onNavigate={setSelectedVideoIndex}
           />
         </DomainBlock>
-        <DomainBlock tag="Projets — 03" label="Prises de vue" >
+        <DomainBlock tag="Projets — 03" label="Prise de vues" >
           <VideoCarousel videos={prisesDeVue} />
         </DomainBlock>
       </div>
