@@ -1,6 +1,13 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { NextRequest, NextResponse } from 'next/server'
 import { randomUUID } from 'crypto'
+
+// Cette route ne reçoit plus le fichier : elle renvoie une URL signée avec
+// laquelle le navigateur envoie le fichier directement à R2. Les fonctions
+// Vercel refusent tout corps de requête de plus de 4,5 Mo
+// (FUNCTION_PAYLOAD_TOO_LARGE), ce qui bloquait l'envoi des vidéos.
+// Nécessite une règle CORS autorisant PUT sur chaque bucket R2.
 
 const r2 = new S3Client({
   region: 'auto',
@@ -9,6 +16,9 @@ const r2 = new S3Client({
     accessKeyId: process.env.R2_ACCESS_KEY_ID!,
     secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!,
   },
+  // Sans cela, le SDK ajoute un checksum CRC32 à l'URL signée que R2 ne peut
+  // pas vérifier lors d'un PUT envoyé par le navigateur.
+  requestChecksumCalculation: 'WHEN_REQUIRED',
 })
 
 // Un bucket R2 dédié par catégorie de projet
@@ -27,6 +37,7 @@ const PUBLIC_URL_BY_CATEGORY: Record<string, string | undefined> = {
 }
 
 const MAX_FILE_SIZE = 200 * 1024 * 1024 // 200 Mo
+const URL_EXPIRES_IN_SECONDS = 10 * 60
 
 // Certains navigateurs/OS ne renseignent pas file.type pour certains formats
 // vidéo (.mov, .avi, .mkv...) : sans Content-Type correct, la balise <video>
@@ -46,9 +57,9 @@ const CONTENT_TYPE_BY_EXTENSION: Record<string, string> = {
   avif: 'image/avif',
 }
 
-function resolveContentType(file: File): string {
-  if (file.type) return file.type
-  const extension = file.name.split('.').pop()?.toLowerCase()
+function resolveContentType(fileName: string, declaredType: unknown): string {
+  if (typeof declaredType === 'string' && declaredType) return declaredType
+  const extension = fileName.split('.').pop()?.toLowerCase()
   return (extension && CONTENT_TYPE_BY_EXTENSION[extension]) || 'application/octet-stream'
 }
 
@@ -57,19 +68,24 @@ function sanitizeFileName(name: string) {
 }
 
 export async function POST(request: NextRequest) {
-  const formData = await request.formData().catch(() => null)
-  if (!formData) {
+  const body = await request.json().catch(() => null)
+  if (!body || typeof body !== 'object') {
     return NextResponse.json({ error: 'Corps de requête invalide.' }, { status: 400 })
   }
 
-  const file = formData.get('file')
-  const category = formData.get('category')
+  const { fileName, contentType, size, category } = body
 
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: 'Fichier manquant.' }, { status: 400 })
+  if (typeof fileName !== 'string' || !fileName.trim()) {
+    return NextResponse.json({ error: 'Nom de fichier manquant.' }, { status: 400 })
   }
   if (typeof category !== 'string' || !(category in BUCKET_BY_CATEGORY)) {
     return NextResponse.json({ error: 'Catégorie invalide.' }, { status: 400 })
+  }
+  if (typeof size !== 'number' || !Number.isInteger(size) || size <= 0) {
+    return NextResponse.json({ error: 'Taille de fichier invalide.' }, { status: 400 })
+  }
+  if (size > MAX_FILE_SIZE) {
+    return NextResponse.json({ error: 'Fichier trop volumineux (200 Mo max).' }, { status: 400 })
   }
 
   const bucket = BUCKET_BY_CATEGORY[category]
@@ -92,36 +108,37 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     )
   }
-  if (file.size > MAX_FILE_SIZE) {
-    return NextResponse.json({ error: 'Fichier trop volumineux (200 Mo max).' }, { status: 400 })
-  }
 
-  const key = `${randomUUID()}-${sanitizeFileName(file.name)}`
-  const buffer = Buffer.from(await file.arrayBuffer())
+  const key = `${randomUUID()}-${sanitizeFileName(fileName)}`
+  const resolvedContentType = resolveContentType(fileName, contentType)
 
   try {
-    await r2.send(
+    // ContentType et ContentLength font partie de la signature : le navigateur
+    // doit envoyer exactement ce type et cette taille, sinon R2 refuse le PUT.
+    const uploadUrl = await getSignedUrl(
+      r2,
       new PutObjectCommand({
         Bucket: bucket,
         Key: key,
-        Body: buffer,
-        ContentType: resolveContentType(file),
-      })
+        ContentType: resolvedContentType,
+        ContentLength: size,
+      }),
+      { expiresIn: URL_EXPIRES_IN_SECONDS }
     )
+
+    const url = `${publicBaseUrl.replace(/\/$/, '')}/${key}`
+
+    return NextResponse.json({ key, url, uploadUrl, contentType: resolvedContentType }, { status: 201 })
   } catch (err) {
-    console.error('POST /api/admin/upload', err)
+    console.error('POST /api/admin/upload-url', err)
     return NextResponse.json(
       {
         error:
           err instanceof Error
-            ? `Échec de l'envoi vers R2 : ${err.message}`
-            : "Échec de l'envoi vers R2.",
+            ? `Impossible de préparer l'envoi vers R2 : ${err.message}`
+            : "Impossible de préparer l'envoi vers R2.",
       },
       { status: 500 }
     )
   }
-
-  const url = `${publicBaseUrl.replace(/\/$/, '')}/${key}`
-
-  return NextResponse.json({ key, url }, { status: 201 })
 }

@@ -32,16 +32,41 @@ const ACCEPT_BY_CATEGORY: Record<ProjectCategory, string> = {
   prise_de_vue: 'video/*',
 }
 
+// Envoi en deux temps : le serveur fournit une URL signée, puis le navigateur
+// envoie le fichier directement à R2. Le fichier ne transite donc pas par la
+// fonction Vercel, limitée à 4,5 Mo par requête.
 async function uploadFile(file: File, category: ProjectCategory): Promise<string> {
-  const formData = new FormData()
-  formData.append('file', file)
-  formData.append('category', category)
-
-  const res = await fetch('/api/admin/upload', { method: 'POST', body: formData })
-  const data = await res.json()
+  const res = await fetch('/api/admin/upload-url', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fileName: file.name,
+      contentType: file.type,
+      size: file.size,
+      category,
+    }),
+  })
+  const data = await res.json().catch(() => ({}))
 
   if (!res.ok) {
-    throw new Error(data.error ?? "Échec de l'envoi du fichier.")
+    throw new Error(data.error ?? `Impossible de préparer l'envoi du fichier (HTTP ${res.status}).`)
+  }
+
+  let uploadRes: Response
+  try {
+    uploadRes = await fetch(data.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': data.contentType },
+      body: file,
+    })
+  } catch {
+    // Une erreur réseau à ce stade vient le plus souvent d'une règle CORS
+    // absente ou incorrecte sur le bucket R2.
+    throw new Error("Échec de l'envoi vers R2 : vérifie la configuration CORS du bucket.")
+  }
+
+  if (!uploadRes.ok) {
+    throw new Error(`Échec de l'envoi vers R2 (HTTP ${uploadRes.status}).`)
   }
 
   return data.url as string
