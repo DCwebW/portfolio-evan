@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/app/api/supabase/admin'
+import { revalidatePath } from 'next/cache'
 
 const CATEGORIES = ['graphisme', 'video', 'prise_de_vue'] as const
 type ProjectCategory = (typeof CATEGORIES)[number]
@@ -48,6 +49,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    // Régénère la page d'accueil (statique) pour qu'elle affiche le changement
+    revalidatePath('/')
     return NextResponse.json({ project: data }, { status: 201 })
   } catch (err) {
     console.error('POST /api/admin/projects', err)

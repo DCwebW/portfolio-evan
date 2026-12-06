@@ -1,29 +1,5 @@
 [
   {
-    "id": "471cdd8d-6b8e-42f6-bf64-4b4239cb2ebe",
-    "category": "prise_de_vue",
-    "title": "Entrainement Amewoui",
-    "description": "",
-    "media_url": "https://pub-29c3a7acbd57414ea3844f952e094089.r2.dev/b0a01409-7d0b-4a95-9585-0d8383dd7ff1-Amw1.mp4",
-    "thumbnail_url": null,
-    "featured": false,
-    "display_order": 1,
-    "created_at": "2026-07-10T20:24:50.553846+00:00",
-    "updated_at": "2026-07-10T20:24:50.553846+00:00"
-  },
-  {
-    "id": "ab330984-e54d-40e6-beb9-06ff0cf67272",
-    "category": "video",
-    "title": "Felicia (interprétation d’un extrait inédit)",
-    "description": "Cette vidéo a été réalisée pour l’artiste Felicia à l’occasion de l’interprétation d’un extrait de son prochain single.L’objectif était de créer une ambiance immersive et artistique mettant en valeur son univers musical, son expression scénique et l’émotion transmise à travers sa performance.",
-    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/97d7e59f-7d75-4de1-aa46-890dadf2e79a-3378febdf43243e5acb4d9583bb6354b.mov",
-    "thumbnail_url": null,
-    "featured": false,
-    "display_order": 1,
-    "created_at": "2026-07-10T20:07:57.862014+00:00",
-    "updated_at": "2026-07-10T20:07:57.862014+00:00"
-  },
-  {
     "id": "b2c48b40-792a-4713-9119-ad0a32bd22a8",
     "category": "graphisme",
     "title": "Fally Ipupa - Promotion concert",
@@ -36,16 +12,40 @@
     "updated_at": "2026-07-10T04:59:39.401923+00:00"
   },
   {
-    "id": "d7b11dc0-9f37-47f8-a813-386934dd5e46",
+    "id": "471cdd8d-6b8e-42f6-bf64-4b4239cb2ebe",
     "category": "prise_de_vue",
-    "title": "Entrainement Amewoui - 2",
+    "title": "Entrainement Amewoui",
     "description": "",
-    "media_url": "https://pub-29c3a7acbd57414ea3844f952e094089.r2.dev/da69d535-6553-4e44-88ae-6daeb5f82d14-Amw2.mp4",
+    "media_url": "https://pub-29c3a7acbd57414ea3844f952e094089.r2.dev/b0a01409-7d0b-4a95-9585-0d8383dd7ff1-Amw1.mp4",
+    "thumbnail_url": null,
+    "featured": false,
+    "display_order": 1,
+    "created_at": "2026-07-10T20:24:50.553846+00:00",
+    "updated_at": "2026-07-10T20:24:50.553846+00:00"
+  },
+  {
+    "id": "808d2984-e0a2-4c09-ac70-b506ede840c0",
+    "category": "video",
+    "title": "Mitcho - ALV ALM",
+    "description": "Micho – ALV ALM\nExtrait du projet « À la vie, à la mort ».\n\nJ'ai réalisé le montage de ce clip. J'ai travaillé le rythme au plus près du morceau. Le but était de garder l'énergie brute de l'artiste tout en donnant de la force à son message.",
+    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/5e6dadf9-b994-4bf4-b4fe-6d1bee475aeb-Mitcho_alv-alm_.mp4",
+    "thumbnail_url": null,
+    "featured": false,
+    "display_order": 1,
+    "created_at": "2026-12-06T19:41:01.693664+00:00",
+    "updated_at": "2026-12-06T19:41:01.693664+00:00"
+  },
+  {
+    "id": "b08dcc9a-d921-490f-8aa4-469a6da6509d",
+    "category": "video",
+    "title": "Nemours Basket Club - Gala Game",
+    "description": "Vidéo réalisée pour un match de Gala organisé par le Nemours Basket Club au Gymnase Roux",
+    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/62e84f58-5756-47ab-a67f-fa9506e7e5f5-B781B750-03A3-43D7-B14E-A23901D7662A.mov",
     "thumbnail_url": null,
     "featured": false,
     "display_order": 2,
-    "created_at": "2026-07-10T20:27:16.847906+00:00",
-    "updated_at": "2026-07-10T21:38:53.073638+00:00"
+    "created_at": "2026-07-10T20:15:22.549981+00:00",
+    "updated_at": "2026-12-06T19:51:26.386373+00:00"
   },
   {
     "id": "5c55cf41-4e99-4b37-ba43-365288a973eb",
@@ -60,40 +60,16 @@
     "updated_at": "2026-07-10T05:01:17.194323+00:00"
   },
   {
-    "id": "b08dcc9a-d921-490f-8aa4-469a6da6509d",
-    "category": "video",
-    "title": "Nemours Basket Club - Gala Game",
-    "description": "Vidéo réalisée pour un match de Gala organisé par le Nemours Basket Club au Gymnase Roux",
-    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/62e84f58-5756-47ab-a67f-fa9506e7e5f5-B781B750-03A3-43D7-B14E-A23901D7662A.mov",
+    "id": "d7b11dc0-9f37-47f8-a813-386934dd5e46",
+    "category": "prise_de_vue",
+    "title": "Entrainement Amewoui - 2",
+    "description": "",
+    "media_url": "https://pub-29c3a7acbd57414ea3844f952e094089.r2.dev/da69d535-6553-4e44-88ae-6daeb5f82d14-Amw2.mp4",
     "thumbnail_url": null,
     "featured": false,
     "display_order": 2,
-    "created_at": "2026-07-10T20:15:22.549981+00:00",
-    "updated_at": "2026-07-10T20:15:22.549981+00:00"
-  },
-  {
-    "id": "cbfb5644-a1cb-4fd3-ac33-4c9928d18b60",
-    "category": "video",
-    "title": "Mitcho - Session Studio",
-    "description": "Cette vidéo a été tournée pendant une séance studio de la chanteuse Michou afin de montrer les coulisses de l’enregistrement et son immersion dans le processus créatif.À travers des images spontanées et une ambiance intimiste, cette réalisation met en lumière le travail artistique, l’énergie du studio et l’authenticité du moment.",
-    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/9341463f-6faa-44e1-8138-b6dc07ea3d04-sequence_-__9x16_.mp4",
-    "thumbnail_url": null,
-    "featured": false,
-    "display_order": 3,
-    "created_at": "2026-07-10T20:17:11.008696+00:00",
-    "updated_at": "2026-07-10T20:17:11.008696+00:00"
-  },
-  {
-    "id": "b892303a-1feb-4f04-a63d-271ed60a8217",
-    "category": "prise_de_vue",
-    "title": "Match Basket",
-    "description": "",
-    "media_url": "https://pub-29c3a7acbd57414ea3844f952e094089.r2.dev/ada7db21-853d-40d4-951f-f38f68433f78-MatchBasket_1_.mp4",
-    "thumbnail_url": null,
-    "featured": false,
-    "display_order": 3,
-    "created_at": "2026-07-10T20:28:56.751704+00:00",
-    "updated_at": "2026-07-10T20:28:56.751704+00:00"
+    "created_at": "2026-07-10T20:27:16.847906+00:00",
+    "updated_at": "2026-07-10T21:38:53.073638+00:00"
   },
   {
     "id": "6b5aff25-b324-4efe-adc5-862afbc47f2f",
@@ -108,6 +84,30 @@
     "updated_at": "2026-07-10T05:02:18.74166+00:00"
   },
   {
+    "id": "b892303a-1feb-4f04-a63d-271ed60a8217",
+    "category": "prise_de_vue",
+    "title": "Match Basket",
+    "description": "",
+    "media_url": "https://pub-29c3a7acbd57414ea3844f952e094089.r2.dev/ada7db21-853d-40d4-951f-f38f68433f78-MatchBasket_1_.mp4",
+    "thumbnail_url": null,
+    "featured": false,
+    "display_order": 3,
+    "created_at": "2026-07-10T20:28:56.751704+00:00",
+    "updated_at": "2026-07-10T20:28:56.751704+00:00"
+  },
+  {
+    "id": "ab330984-e54d-40e6-beb9-06ff0cf67272",
+    "category": "video",
+    "title": "Felicia (interprétation d’un extrait inédit)",
+    "description": "Cette vidéo a été réalisée pour l’artiste Felicia à l’occasion de l’interprétation d’un extrait de son prochain single.L’objectif était de créer une ambiance immersive et artistique mettant en valeur son univers musical, son expression scénique et l’émotion transmise à travers sa performance.",
+    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/97d7e59f-7d75-4de1-aa46-890dadf2e79a-3378febdf43243e5acb4d9583bb6354b.mov",
+    "thumbnail_url": null,
+    "featured": false,
+    "display_order": 3,
+    "created_at": "2026-07-10T20:07:57.862014+00:00",
+    "updated_at": "2026-12-06T19:52:14.02403+00:00"
+  },
+  {
     "id": "fe4f63be-7754-4504-83da-b3413b0e0ed6",
     "category": "graphisme",
     "title": "Freddy Conduite",
@@ -120,18 +120,6 @@
     "updated_at": "2026-07-10T05:03:16.102036+00:00"
   },
   {
-    "id": "119d38ce-ae2f-41f8-8563-5c2e353b8534",
-    "category": "video",
-    "title": "Félicia - Session Studio",
-    "description": "Cette vidéo plonge au cœur d’une séance studio de l’artiste Felicia pendant l’enregistrement de ses morceaux.L’objectif était de montrer les coulisses de la création musicale en mettant en avant l’ambiance du studio, le travail artistique et l’authenticité du processus d’enregistrement.",
-    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/23f2fae3-0ed8-401a-85bb-e743681649ed-v24044gl0000d67hfv7og65qe65qako0.mp4",
-    "thumbnail_url": null,
-    "featured": false,
-    "display_order": 4,
-    "created_at": "2026-07-10T20:18:14.996378+00:00",
-    "updated_at": "2026-07-10T20:18:14.996378+00:00"
-  },
-  {
     "id": "af270600-4e0b-42ef-af5d-5849ef78c0ea",
     "category": "video",
     "title": "Amewoui (préparation physique)",
@@ -139,9 +127,9 @@
     "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/16447a2a-fd1d-4685-9bf9-d8c23967b81a-v24044gl0000d6o0fmfog65rn7j39g60.mp4",
     "thumbnail_url": null,
     "featured": false,
-    "display_order": 5,
+    "display_order": 4,
     "created_at": "2026-07-10T20:19:13.825159+00:00",
-    "updated_at": "2026-07-10T20:19:13.825159+00:00"
+    "updated_at": "2026-12-06T19:28:20.210736+00:00"
   },
   {
     "id": "8e107b16-8758-4a35-89c4-da59a3cdfd21",
@@ -156,6 +144,18 @@
     "updated_at": "2026-07-10T05:04:12.892002+00:00"
   },
   {
+    "id": "073414c7-759c-4afd-ab31-43e9cb08d3bd",
+    "category": "video",
+    "title": "Training Arouna",
+    "description": "Cette vidéo a été réalisée lors d’un entraînement du joueur Harouna du Nemours Basketball Club.L’objectif était de capturer l’intensité des exercices, la concentration du joueur et l’énergie propre à la pratique du basketball.",
+    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/a989a029-68f4-4ba7-ba25-c8d3020a5b25-v24044gl0000d7hjrnnog65mmrg32fn0.mp4",
+    "thumbnail_url": null,
+    "featured": false,
+    "display_order": 5,
+    "created_at": "2026-07-10T20:20:09.049906+00:00",
+    "updated_at": "2026-12-06T19:29:36.709379+00:00"
+  },
+  {
     "id": "61ab1a1a-a698-4757-881c-db4a11c81c6b",
     "category": "graphisme",
     "title": "La Fouine - Héritage & retour à Bercy",
@@ -168,16 +168,16 @@
     "updated_at": "2026-07-10T05:05:14.410133+00:00"
   },
   {
-    "id": "073414c7-759c-4afd-ab31-43e9cb08d3bd",
+    "id": "cbfb5644-a1cb-4fd3-ac33-4c9928d18b60",
     "category": "video",
-    "title": "Training Arouna",
-    "description": "Cette vidéo a été réalisée lors d’un entraînement du joueur Harouna du Nemours Basketball Club.L’objectif était de capturer l’intensité des exercices, la concentration du joueur et l’énergie propre à la pratique du basketball.",
-    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/a989a029-68f4-4ba7-ba25-c8d3020a5b25-v24044gl0000d7hjrnnog65mmrg32fn0.mp4",
+    "title": "Mitcho - Session Studio",
+    "description": "Cette vidéo a été tournée pendant une séance studio de la chanteuse Michou afin de montrer les coulisses de l’enregistrement et son immersion dans le processus créatif.À travers des images spontanées et une ambiance intimiste, cette réalisation met en lumière le travail artistique, l’énergie du studio et l’authenticité du moment.",
+    "media_url": "https://pub-f930a309f74c4717a422ec2488cd3ca6.r2.dev/9341463f-6faa-44e1-8138-b6dc07ea3d04-sequence_-__9x16_.mp4",
     "thumbnail_url": null,
     "featured": false,
     "display_order": 6,
-    "created_at": "2026-07-10T20:20:09.049906+00:00",
-    "updated_at": "2026-07-10T20:20:09.049906+00:00"
+    "created_at": "2026-07-10T20:17:11.008696+00:00",
+    "updated_at": "2026-12-06T19:29:46.494355+00:00"
   },
   {
     "id": "5922ece3-d0b9-4011-8b8a-86b368c68254",

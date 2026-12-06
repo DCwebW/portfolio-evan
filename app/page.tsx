@@ -10,12 +10,18 @@ import ListeDemonstration from "./components/Demonstration/ListeDemonstration";
 import CallToAction from "./components/CallToAction";
 import Footer from "./components/Footer";
 import OutilsMaitrises from "./components/OutilsMaitrises";
-import { getProjectsSnapshot } from "@/lib/projectsSnapshot";
+import { getPublicProjects } from "@/lib/publicProjects";
 
-export default function Home() {
-  const graphisme = getProjectsSnapshot("graphisme");
-  const videos = getProjectsSnapshot("video");
-  const prisesDeVue = getProjectsSnapshot("prise_de_vue");
+// Page statique, régénérée à la demande par l'admin (revalidatePath('/')) :
+// voir lib/publicProjects.ts.
+export const dynamic = "force-static";
+
+export default async function Home() {
+  const {
+    graphisme,
+    video: videos,
+    prise_de_vue: prisesDeVue,
+  } = await getPublicProjects();
 
   return (
     <>

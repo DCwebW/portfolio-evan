@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/app/api/supabase/admin'
+import { revalidatePath } from 'next/cache'
 
 const EDITABLE_FIELDS = [
   'category',
@@ -44,6 +45,8 @@ export async function PATCH(
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    // Régénère la page d'accueil (statique) pour qu'elle affiche le changement
+    revalidatePath('/')
     return NextResponse.json({ project: data })
   } catch (err) {
     console.error('PATCH /api/admin/projects/[id]', err)
@@ -68,6 +71,8 @@ export async function DELETE(
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    // Régénère la page d'accueil (statique) pour qu'elle affiche le changement
+    revalidatePath('/')
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('DELETE /api/admin/projects/[id]', err)
