@@ -312,6 +312,7 @@ export function ProjectsAdmin({ initialProjects }: { initialProjects: Project[] 
   }
 
   const isImage = (url: string) => /\.(jpe?g|png|webp|gif|avif)$/i.test(url)
+  const isVideo = (url: string) => /\.(mp4|mov|webm|m4v|avi|mkv)$/i.test(url)
 
   return (
     <div className="flex flex-col gap-10">
@@ -523,12 +524,26 @@ export function ProjectsAdmin({ initialProjects }: { initialProjects: Project[] 
               ) : (
                 <div className="flex flex-col md:flex-row gap-4 md:items-center">
                   <div className="relative w-full md:w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-white/5">
-                    {isImage(project.media_url) ? (
+                    {project.thumbnail_url || isImage(project.media_url) ? (
                       <Image
-                        src={project.media_url}
+                        src={project.thumbnail_url || project.media_url}
                         alt={project.title}
                         fill
                         className="object-cover"
+                      />
+                    ) : isVideo(project.media_url) ? (
+                      // "#t=2" + preload="metadata" : le navigateur charge juste de
+                      // quoi afficher l'image à 2 s (plusieurs vidéos démarrent par
+                      // un fondu au noir), la vidéo se lit au survol.
+                      <video
+                        src={`${project.media_url}#t=2`}
+                        preload="metadata"
+                        muted
+                        loop
+                        playsInline
+                        onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+                        onMouseLeave={(e) => e.currentTarget.pause()}
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-white/30 text-xs text-center px-2">
