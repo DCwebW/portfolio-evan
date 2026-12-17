@@ -47,8 +47,8 @@ export default async function Home() {
           </div>
           <div className="flex flex-col gap-5 lg:pt-14">
             <p className="text-base font-light text-white/60 leading-[1.85]">
-              Je suis un chargé de communication diplômé d&apos;un Mastère en Marketing
-              Digital et Social Media. Je construis des stratégies qui connectent
+              Je suis un chargé de communication diplômé d&apos;un Mastère 2
+              Communication et E-influence. Je construis des stratégies qui connectent
               les marques à leurs audiences.
             </p>
             <p className="text-base font-light text-white/60 leading-[1.85]">

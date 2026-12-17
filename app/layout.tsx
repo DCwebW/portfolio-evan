@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Evan Mukendi — Portfolio",
-  description: "Chargé de Communication & Mastère Marketing Digital",
+  description: "Chargé de Communication & Mastère 2 Communication et E-influence",
 };
 
 export default function RootLayout({
